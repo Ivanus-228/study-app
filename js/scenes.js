@@ -427,7 +427,7 @@ export class SceneView {
     this.root.clear(); this.root.add(o.group); this.content = o; this.dirty = false;
     if (o.tick) o.tick(this.time);
     this.playBtn.hidden = !o.tick;
-    if (first) { this.root.updateMatrixWorld(true); const b = o.box ? o.box.clone() : new T.Box3().setFromObject(o.group).applyMatrix4(new T.Matrix4().makeRotationX(Math.PI / 2)); for (const l of o.labels) b.expandByPoint(l.pos); this.frame = b; }
+    if (first) { this.root.updateMatrixWorld(true); const b = o.box ? o.box.clone() : new T.Box3().setFromObject(o.group).applyMatrix4(new T.Matrix4().makeRotationX(Math.PI / 2)); for (const l of o.labels) { const w = String(l.text).length * 0.12; b.expandByPoint(l.pos.clone().add(V(l.left ? 0 : l.side ? w : w / 2, 0, 0))); b.expandByPoint(l.pos.clone().add(V(l.side ? 0 : l.left ? -w : -w / 2, 0, 0))); } this.frame = b; }
     this.labelBox.replaceChildren(...o.labels.map((l) => { l.el = h('span', { class: `lb${l.dim ? ' dim' : ''}` }, l.text); if (l.color) l.el.style.color = l.color; if (l.ink) { l.el.style.color = '#0B0E1C'; l.el.style.textShadow = 'none'; l.el.style.fontWeight = '700'; } return l.el; }));
     this.legend.replaceChildren(...(o.legend || []).map((l) => { const d = h('div', {}, inline(l.text)); d.style.color = l.color; return d; }));
     if (this.params.readings && this.scene.type === 'circuit') this.meters.replaceChildren(...this.params.readings.map((r) => { let v; try { v = compileExpr(r.expr).eval({ ...env, t: this.time }); } catch { v = NaN; } return h('div', {}, r.label, h('b', {}, `${fmt(v)} ${r.unit}`)); }));
