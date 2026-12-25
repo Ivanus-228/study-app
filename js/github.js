@@ -32,13 +32,13 @@ export class GitHub {
       if (res.status < 500) throw new GhError('offline', 'Вместо GitHub ответила чужая страница. Возможно, Wi-Fi просит войти');
     }
     const h = (k) => res.headers.get(k);
-    const ex = { status: res.status, detail: msg };
+    const area = /\/issues\b/.test(path) ? 'Issues' : 'Contents', ex = { status: res.status, detail: msg, area };
     if (res.status === 401) throw new GhError('auth', 'Токен не работает: истёк или отозван', ex);
     if (res.status === 429 || (res.status === 403 && (h('x-ratelimit-remaining') === '0' || /rate limit/i.test(msg)))) {
       const reset = Number(h('x-ratelimit-reset')) * 1000;
       throw new GhError('rate', 'GitHub просит подождать', { ...ex, until: reset > Date.now() ? reset : Date.now() + 60000 });
     }
-    if (res.status === 403) throw new GhError('forbidden', 'У токена не хватает прав', ex);
+    if (res.status === 403) throw new GhError('forbidden', `У токена нет права ${area}: Read and write`, ex);
     if (res.status === 404) throw new GhError('notfound', 'GitHub не видит этот репозиторий или файл', ex);
     if (res.status === 409) throw new GhError('conflict', 'GitHub занят другой записью', ex);
     if (res.status === 422) throw new GhError('invalid', 'GitHub не принял запрос', ex);

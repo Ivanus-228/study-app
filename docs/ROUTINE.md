@@ -89,7 +89,7 @@ gh api -X PATCH "repos/$R/issues/НОМЕР" -f state=closed
 Этот раздел дословно одинаков в приложении и в облачной задаче. Менять его можно только в обоих местах сразу.
 
 P1. ГДЕ ЧТО ЛЕЖИТ (закрытый репозиторий)
-Ветка main, папка protocol/: PROTOCOL.md, validate.mjs, version.json. Пишет только приложение.
+Ветка main, папка protocol/: PROTOCOL.md, ROUTINE.md, validate.mjs, version.json. Пишет только приложение.
 Ветка inbox, папка inbox/<submission_id>/: submission.json и фото рядом с ним. Пишет только приложение.
 Ветка claude/data пишется только облачной задачей (приложение лишь один раз создаёт саму ветку):
   state/lease.json                               кто сейчас работает

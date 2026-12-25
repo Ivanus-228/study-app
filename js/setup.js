@@ -8,15 +8,15 @@ import { sync } from './sync.js';
 export const guessOwner = () => { const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i); return m ? m[1] : ''; };
 export const TOKEN_LINK = 'https://github.com/settings/personal-access-tokens/new?name=study-phone&description=Drift+Study&expires_in=366&contents=write&issues=write';
 export const defaultExpiry = () => new Date(Date.now() + 365 * DAY).toISOString().slice(0, 10);
-const PROTO = ['PROTOCOL.md', 'validate.mjs', 'version.json'];
+const PROTO = [['protocol/PROTOCOL.md'], ['protocol/validate.mjs'], ['protocol/version.json'], ['docs/ROUTINE.md', 'protocol/ROUTINE.md']];
 
 export async function putProtocol(gh, branch) {
   let n = 0;
-  for (const f of PROTO) {
-    const bytes = new Uint8Array(await (await fetch(`protocol/${f}`)).arrayBuffer()), path = `protocol/${f}`;
+  for (const [from, path = from] of PROTO) {
+    const bytes = new Uint8Array(await (await fetch(from)).arrayBuffer());
     const there = await gh.fileSha(path, branch);
     if (there === await gitSha(bytes)) continue;
-    await gh.putFile(path, branch, toBase64(bytes), `Протокол: ${f}`, there || undefined); n++;
+    await gh.putFile(path, branch, toBase64(bytes), `Обновление ${path}`, there || undefined); n++;
   }
   return n;
 }
@@ -54,11 +54,11 @@ export async function runSetup({ owner, repo, token, expires }, onStep) {
     onStep(step, 'ok'); step = 'send'; onStep(step, 'run');
     await setKv('test_echo', await requestTest());
     const st = await sync('button');
-    if (!st.ok) throw new GhError(st.kind, st.message, { detail: st.detail });
+    if (!st.ok) throw new GhError(st.kind, st.message, { detail: st.detail, area: st.area });
     onStep(step, 'ok');
     return true;
   } catch (e) {
-    if (e.kind === 'forbidden' || e.kind === 'notfound') return fail(step === 'send' ? 'У токена нет права Issues: Read and write. Создай новый токен по кнопке выше.' : 'У токена нет права Contents: Read and write. Создай новый токен по кнопке выше.');
+    if (e.kind === 'forbidden' || e.kind === 'notfound') return fail(`У токена нет права ${e.area || 'Contents'}: Read and write. Создай новый токен по кнопке выше.`);
     return fail(WHY[e.kind] || `Не получилось: ${e.message}${e.detail ? ` (${e.detail})` : ''}`);
   }
 }

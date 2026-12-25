@@ -196,7 +196,7 @@ export function sync(reason = 'tick') {
     if (!lock) return { ok: true, busy: true };
     let st;
     try { st = await pass(reason); }
-    catch (e) { st = { ok: false, kind: e.kind || 'local', message: e.message, detail: e.detail || '', until: e.until || null }; }
+    catch (e) { st = { ok: false, kind: e.kind || 'local', message: e.message, detail: e.detail || '', area: e.area || null, until: e.until || null }; }
     st.at = Date.now();
     if (st.ok) st.last_ok = st.at; else st.last_ok = ((await kv('sync_state')) || {}).last_ok || null;
     await setKv('sync_state', st);
