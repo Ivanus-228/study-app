@@ -42,7 +42,7 @@ button.row:active{background:var(--btn)}
 .bar{height:6px;border-radius:3px;background:var(--btn);overflow:hidden;margin:9px 0 7px}.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.tile{display:block;min-width:0;width:100%}
+.tile{display:block;align-self:start;min-width:0;width:100%}
 .cover{position:relative;display:grid;place-items:center;align-content:center;gap:10px;aspect-ratio:.72;border-radius:16px;overflow:hidden;background:linear-gradient(165deg,var(--card),var(--on));color:var(--acc)}
 .cont .cover{height:100%;aspect-ratio:auto;min-height:112px}
 .cover .ic{width:34px;height:34px;stroke-width:1.5}.cover span{font-size:12px;font-weight:700;letter-spacing:.1em}
