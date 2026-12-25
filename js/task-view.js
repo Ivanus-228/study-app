@@ -35,7 +35,7 @@ export async function photoStrip(ids) {
 }
 
 const RESULT = { correct: ['check', 'good', 'Верно'], partial: ['bulb', 'mid', 'Частично верно'], wrong: ['x', 'badd', 'Пока неверно'], unreadable: ['camera', 'mid', 'Фото не читается'] };
-export function verdictLine(v, score) { const [ic, cls, t] = RESULT[v]; return h('div', { class: `verdict ${cls}` }, icon(ic), h('span', {}, t, score !== null && score !== undefined && v !== 'correct' ? `, ${Math.round(score * 100)}%` : '')); }
+export function verdictLine(v, score, photos = true) { const [ic, cls, t] = v === 'unreadable' && !photos ? ['bulb', 'mid', 'Без оценки'] : RESULT[v]; return h('div', { class: `verdict ${cls}` }, icon(ic), h('span', {}, t, score !== null && score !== undefined && v !== 'correct' ? `, ${Math.round(score * 100)}%` : '')); }
 
 export function correctText(task) {
   if (task.kind === 'choice') return task.answer.correct.map((i) => task.options[i]).join('; ');

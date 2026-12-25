@@ -1,5 +1,5 @@
 // Мелочи без DOM: их использует и страница, и service worker.
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const DAY = 86400000;
 
 const AZ = 'abcdefghijklmnopqrstuvwxyz0123456789';
